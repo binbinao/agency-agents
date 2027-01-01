@@ -60,6 +60,7 @@ build/
 # Personal notes and scratch files
 scratch/
 notes/
+.scratch/
 TODO.md
 NOTES.md
 
