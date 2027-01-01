@@ -1,0 +1,8 @@
+---
+type: statement
+title: 并行只是形式：协作靠共享目标、接口产物与质量门
+claim: nexus 案例与 Orchestrator 定义共同说明：并行只压缩时间，协作成立需要统一目标、可引用产物与验收门
+notes: |
+  这一页把上一页的 nexus 案例升华为可迁移原则，并严格区分「仓库记录」与「本人推断」。先看仓库记录的三件套。第一，共享目标：examples/nexus-spatial-discovery.md 第 1-22 行写明这是 8 个 agent 并行的同一场演练，目的就是从机会识别走到完整计划；文档只有 10 章，第 10 章 Cross-Agent Synthesis（第 813-852 行）把 8 个 agent 的结论汇总成 6 点共识——2D-first、调试是最佳场景、WebXR 优先、war room 协作、渐进披露、语音加速，并把 5 组分歧（定价、VisionOS 优先级、编排语言、MVP 范围、社区平台）整理成待决张力，而不是假装没有冲突。第二，接口产物：每个 agent 交的是一段有标题、可被引用的结构化章节——市场验证（CONDITIONAL GO，2D-first）、8 个服务技术架构与 SQL schema、品牌（SpatialAIOps）、GTM、支持蓝图、UX 研究、35 周 65 张 sprint tickets 的执行计划、空间界面规范（第 54-810 行按此顺序排列）；正因为章节结构固定，第 10 章才能跨章合成。第三，质量门：specialized/agents-orchestrator.md 第 39-45、110-170 行规定每个任务由 EvidenceQA 凭截图证据判 PASS/FAIL，FAIL 带反馈回炉 developer，单任务最多 3 次重试，超限升级或标 blocked，最后集成验收由 reality-checker 默认 NEEDS_WORK 兜底；仓库的 strategy/nexus-strategy.md 第 48-55 行给出同一套原则（Single Source of Truth、Pipeline Integrity、Fail Fast Fix Fast），第 703-725 行把 7 个阶段各自绑上 gate keeper 与 pass criteria，并规定 gate 失败最多 3 次重试后由 Studio Producer 决定修复、缩减还是带风险接受。此外 strategy/ 一共有 16 个文件、4,779 行：nexus-strategy.md 总纲、7 份 phase-0..6 playbooks、2 份 coordination 模板（handoff 与 activation prompts）、4 个 runbooks（企业功能、事故响应、营销活动、创业 MVP）以及 EXECUTIVE-BRIEF 和 QUICKSTART。注意证据边界：以上都是仓库里写下的案例与手册，nexus 是仓库记录的历史演练，本次 deck 没有独立复现。最后一条是本人推断：并行只把总时长从串行相加变成取 max，它不产生秩序；如果缺少统一目标、可引用产物与验收门，agent 越多只会放大冲突——重复劳动、互相矛盾的架构决策、交接处质量缺口（strategy/nexus-strategy.md 第 33-37 行正好把这三类列为 NEXUS 要消除的 failure modes）。所以可迁移的自检是三问：目标是否唯一？产物是否结构化可引用？谁当 gate、不通过怎么办？看懂了协作，下一页轮到你动手：先造一个 agent。
+---
+仓库记录：共享目标（10 章计划、6 点共识、5 组待决张力）；可交叉引用产物（8 份章节）；EvidenceQA 质量门（FAIL 回炉，最多 3 次重试）。本人推断：并行只把总时长变成 max，缺三者只会放大冲突。自检三问：目标唯一？产物可引用？谁当 gate？

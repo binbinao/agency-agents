@@ -1,0 +1,33 @@
+slide_size:
+  width: 13.333
+  height: 7.5
+
+colors:
+  background: "#FFFFFF"
+  surface: "#F3F5FA"
+  text: "#0F172A"
+  muted: "#475569"
+  accent: "#4338CA"
+  on_accent: "#FFFFFF"
+  series:
+    - "#4338CA"
+    - "#0D9488"
+    - "#D97706"
+    - "#059669"
+    - "#7C3AED"
+
+fonts:
+  heading: "Noto Sans CJK SC"
+  body: "Noto Sans CJK SC"
+
+sizes:
+  title: 34
+  subtitle: 18
+  section: 44
+  statement: 32
+  label: 24
+  body: 18
+  column: 16
+  table: 16
+  small: 12
+  metric: 72

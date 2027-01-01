@@ -1,0 +1,8 @@
+name: agency-agents-deck
+title: agency-agents 深度导览
+author: ""
+duration_min: 120
+max_slides: 60
+require_notes: true
+output_dir: dist
+min_font_pt: 12
