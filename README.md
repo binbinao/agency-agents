@@ -54,6 +54,9 @@ cp engineering/*.md ~/.claude/agents/
 
 # Then activate any agent in your Claude Code sessions:
 # "Hey Claude, activate Frontend Developer mode and help me build a React component"
+
+# Or use the project slash command to get a ranked recommendation:
+# /using-agency-agents Build an accessible React onboarding flow
 ```
 
 ### Option 3: Use as Reference

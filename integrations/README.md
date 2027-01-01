@@ -6,6 +6,7 @@ supported agentic coding tools.
 ## Supported Tools
 
 - **[Claude Code](#claude-code)** — `.md` agents, use the repo directly
+- **[Codex CLI](#codex-cli)** — `using-agency-agents` skill in `~/.codex/skills/`, plus `.toml` custom agents via the convert pipeline
 - **[GitHub Copilot](#github-copilot)** — `.md` agents, use the repo directly
 - **[Antigravity](#antigravity)** — `SKILL.md` per agent in `antigravity/`
 - **[Gemini CLI](#gemini-cli)** — `.md` agent files in `gemini-cli/agents/`
@@ -16,7 +17,6 @@ supported agentic coding tools.
 - **[Windsurf](#windsurf)** — `.windsurfrules` in `windsurf/`
 - **[Kimi Code](#kimi-code)** — YAML agent specs in `kimi/`
 - **[Qwen Code](#qwen-code)** — project-scoped `.md` SubAgents in `.qwen/agents/`
-- **[Codex](#codex)** — `.toml` custom agents in `codex/`
 - **[Mistral Vibe](vibe/README.md)** — `.toml` agents + prompt files generated in `vibe/`
 - **Osaurus** -- `SKILL.md` skills generated in `osaurus/`
 - **[Hermes](hermes/README.md)** -- lazy-router plugin generated in `hermes/`
@@ -78,6 +78,42 @@ cp -r <category>/*.md ~/.claude/agents/
 ```
 
 See [claude-code/README.md](claude-code/README.md) for details.
+
+---
+
+## Codex CLI
+
+Two complementary formats ship in `codex/`: the `using-agency-agents` skill
+and `.toml` custom agents via the convert pipeline.
+
+Install the `using-agency-agents` skill globally:
+
+```bash
+mkdir -p ~/.codex/skills/using-agency-agents
+cp -R integrations/codex/skills/using-agency-agents/. ~/.codex/skills/using-agency-agents/
+```
+
+Start a new Codex session, then run:
+
+```text
+$using-agency-agents Build an accessible React onboarding flow
+```
+
+The literal `/using-agency-agents` form is also recognized by the skill description,
+but `$using-agency-agents` is the reliable native Codex mention.
+
+Legacy builds that still load `~/.codex/prompts/` can use the provided prompt file
+and invoke `/using-agency-agents` or `/prompts:using-agency-agents`.
+
+Each agent can also be converted into a standalone Codex custom agent TOML file
+and installed to `~/.codex/agents/`:
+
+```bash
+./scripts/convert.sh --tool codex
+./scripts/install.sh --tool codex
+```
+
+See [codex/README.md](codex/README.md) for details.
 
 ---
 
@@ -248,19 +284,3 @@ cd /your/project && /path/to/agency-agents/scripts/install.sh --tool qwen
 
 See [qwen/README.md](qwen/README.md) for details.
 
----
-
-## Codex
-
-Each agent is converted into a standalone Codex custom agent TOML file and
-installed to `~/.codex/agents/`.
-
-Because Codex uses generated TOML files rather than the source Markdown
-directly, run the converter before installing from a fresh clone:
-
-```bash
-./scripts/convert.sh --tool codex
-./scripts/install.sh --tool codex
-```
-
-See [codex/README.md](codex/README.md) for details.

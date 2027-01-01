@@ -793,7 +793,17 @@ clean_tool_output() {
   # symlink here could overwrite an unrelated directory's existing agent files.
   [[ ! -L "$dir" ]] || { error "refusing symlinked output directory: $dir"; return 1; }
   [[ -d "$dir" ]] || return 0
-  find "$dir" -mindepth 1 -maxdepth 1 ! -name 'README.md' -exec rm -rf {} +
+  # README.md is always committed; generated output is everything else.
+  # Hand-maintained files that are not generated output (codex skills and the
+  # legacy prompt) must survive the clean.
+  local keep=(README.md)
+  case "$1" in
+    codex) keep+=(skills using-agency-agents.md) ;;
+  esac
+  local keep_args=()
+  local name
+  for name in "${keep[@]}"; do keep_args+=(! -name "$name"); done
+  find "$dir" -mindepth 1 -maxdepth 1 "${keep_args[@]}" -exec rm -rf {} +
 }
 
 # Every per-agent integration writes to a path derived from the normalized
